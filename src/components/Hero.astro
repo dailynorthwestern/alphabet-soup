@@ -1,42 +1,47 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import background from '../assets/Background.png';
 import hero from '../assets/hero/hero.png';
+import mobileHero from '../assets/hero/hero_mobile.png';
 import mmss from '../assets/hero/MMSS.png';
 import isp from '../assets/hero/ISP.png';
 import loc from '../assets/hero/LOC.png';
 
 const artworkRatio = hero.width / hero.height;
+const mobileArtwork = await getImage({ src: mobileHero, width: 1200, format: 'png' });
 // Hit areas surround the lettering on each transparent PNG's original canvas.
 const stories = [
-  { id: 'mmss', label: 'MMSS', image: mmss, x: 975, y: 680, width: 585, height: 420 },
-  { id: 'isp', label: 'ISP', image: isp, x: 1560, y: 1010, width: 465, height: 430 },
-  { id: 'loc', label: 'LOC', image: loc, x: 960, y: 1220, width: 540, height: 430 },
+  { id: 'mmss', label: 'MMSS', image: mmss, x: 975, y: 680, width: 585, height: 420, mobile: { left: 42, top: 44.5, width: 21.3 } },
+  { id: 'isp', label: 'ISP', image: isp, x: 1560, y: 1010, width: 465, height: 430, mobile: { left: 63, top: 61, width: 15.8 } },
+  { id: 'loc', label: 'LOC', image: loc, x: 960, y: 1220, width: 540, height: 430, mobile: { left: 42, top: 71.5, width: 18.6 } },
 ];
 ---
 
 <section id="soup" class="hero" aria-label="Alphabet Soup" tabindex="-1" style={`--artwork-ratio: ${artworkRatio}; background-image: url("${background.src}")`}>
   <div class="hero-artwork">
-    <Image
-      src={hero}
-      alt="Alphabet Soup from The Daily Northwestern"
-      format="png"
-      width={1800}
-      widths={[1200, 1800, 2400, 3200, hero.width]}
-      sizes={`${artworkRatio * 100}dvh`}
-      loading="eager"
-      fetchpriority="high"
-    />
+    <picture class="hero-picture">
+      <source media="screen and (max-width: 600px)" srcset={mobileArtwork.src} width={mobileHero.width} height={mobileHero.height} />
+      <Image
+        src={hero}
+        alt="Alphabet Soup from The Daily Northwestern"
+        format="png"
+        width={1800}
+        widths={[1200, 1800, 2400, 3200, hero.width]}
+        sizes={`${artworkRatio * 100}dvh`}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </picture>
   </div>
   <nav class="story-nav" aria-label="Alphabet Soup stories">
-    {stories.map(({ id, label, image, x, y, width, height }) => {
+    {stories.map(({ id, label, image, x, y, width, height, mobile }) => {
       // The bowl moved 240 px left and 20 px down on the replacement canvas.
       const left = (x + width / 2 - 240) / hero.width * 100;
       const top = (y + height / 2 + 20) / hero.height * 100;
       return (
         <a
           href={`#${id}`}
-          style={`--button-x: ${left}%; --button-y: ${top}%; --button-width: ${width / hero.width * 100}%; --button-ratio: ${width} / ${height}`}
+          style={`--button-x: ${left}%; --button-y: ${top}%; --button-width: ${width / hero.width * 100}%; --button-ratio: ${width} / ${height}; --mobile-button-x: ${mobile.left}%; --mobile-button-y: ${mobile.top}%; --mobile-button-width: ${mobile.width}%`}
         >
           <Image
             src={image}
@@ -78,6 +83,10 @@ const stories = [
     overflow-y: hidden;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
+  }
+
+  .hero-picture {
+    display: contents;
   }
 
   .hero-artwork img {
@@ -158,5 +167,56 @@ const stories = [
 
   .editors-note p + p {
     margin-block-start: 0.75em;
+  }
+
+  @media screen and (max-width: 600px) {
+    :global(.slide--hero):has(> .hero) {
+      min-height: 0;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      height: auto;
+      background-size: auto 100%;
+      background-repeat: no-repeat;
+    }
+
+    .hero-artwork,
+    .story-nav {
+      grid-area: 1 / 1;
+    }
+
+    .hero-artwork {
+      height: auto;
+      overflow: visible;
+    }
+
+    .hero-artwork img {
+      width: 100%;
+      height: auto;
+    }
+
+    .story-nav {
+      position: relative;
+      inset: auto;
+      width: 100%;
+    }
+
+    .story-nav a {
+      left: var(--mobile-button-x);
+      top: var(--mobile-button-y);
+      width: var(--mobile-button-width);
+    }
+
+    .hero-intro {
+      position: static;
+      padding: 1rem 1.25rem 1.5rem;
+    }
+
+    .editors-note {
+      max-height: none;
+      overflow: visible;
+    }
   }
 </style>
