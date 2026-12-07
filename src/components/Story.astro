@@ -77,6 +77,23 @@ const { id, title, holdFaculty = false } = Astro.props;
     transform-origin: right center;
   }
 
+  @media (max-width: 600px) {
+    .back-to-soup {
+      position: relative;
+      font-size: clamp(1rem, 0.2rem + 4vw, 1.7rem);
+    }
+
+    /* Extend the tap area without changing the link's visible proportions. */
+    .back-to-soup::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 50%;
+      block-size: max(100%, 44px);
+      translate: 0 -50%;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .back-to-soup {
       transition: transform 250ms cubic-bezier(0.2, 0.75, 0.35, 1.1);
