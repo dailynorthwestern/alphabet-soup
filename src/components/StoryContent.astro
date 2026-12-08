@@ -1,5 +1,7 @@
 ---
 import MediaPlaceholder from './MediaPlaceholder.astro';
+import TranscriptDropdown from './TranscriptDropdown.astro';
+import VideoPlayer from './VideoPlayer.astro';
 import type { MarkdownInstance } from 'astro';
 
 interface ArticleFrontmatter {
@@ -11,9 +13,20 @@ interface ArticleFrontmatter {
 interface Props {
   title: string;
   article: MarkdownInstance<ArticleFrontmatter>;
+  videoSrc: string;
+  videoCaption?: string;
+  videoCredit?: string;
+  videoTranscript?: string;
 }
 
-const { title, article } = Astro.props;
+const {
+  title,
+  article,
+  videoSrc,
+  videoCaption = 'Video caption placeholder',
+  videoCredit = 'Video credit placeholder',
+  videoTranscript,
+} = Astro.props;
 const { Content, frontmatter: { headline, reporter, reporterUrl } } = article;
 const hasContent = Boolean(article.rawContent().replace(/<!--[\s\S]*?-->/g, '').trim());
 ---
@@ -36,6 +49,16 @@ const hasContent = Boolean(article.rawContent().replace(/<!--[\s\S]*?-->/g, '').
         <p>Paragraph placeholder</p>
       </>
     )}
+    <div class="faculty-video">
+      <figure class="story-video">
+        <VideoPlayer src={videoSrc} />
+        <figcaption>
+          <span>{videoCaption}</span>
+          <span class="video-credit">{videoCredit}</span>
+        </figcaption>
+      </figure>
+      <TranscriptDropdown transcript={videoTranscript} />
+    </div>
   </div>
 </section>
 
@@ -82,7 +105,7 @@ const hasContent = Boolean(article.rawContent().replace(/<!--[\s\S]*?-->/g, '').
     font: 400 clamp(1.0625rem, 1.5vw, 1.25rem) / 1.65 var(--article-body-font);
   }
 
-  .article-body :global(:is(h2, h3, h4, h5, h6, p, figure)) {
+  .article-body :global(:is(h2, h3, h4, h5, h6, p, figure):where(:not(.faculty-video details p))) {
     margin: 0;
   }
 
@@ -100,7 +123,14 @@ const hasContent = Boolean(article.rawContent().replace(/<!--[\s\S]*?-->/g, '').
     max-width: 100%;
   }
 
-  .article-body :global(.story-photo > figcaption) {
+  .faculty-video {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+    font: 400 1rem / normal var(--font-body);
+  }
+
+  .article-body :global(:is(.story-photo, .story-video) > figcaption) {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: 0.25rem 0.75rem;
@@ -108,7 +138,8 @@ const hasContent = Boolean(article.rawContent().replace(/<!--[\s\S]*?-->/g, '').
     text-align: left;
   }
 
-  .article-body :global(.story-photo .photo-credit) {
+  .article-body :global(.story-photo .photo-credit),
+  .story-video .video-credit {
     text-align: right;
   }
 
@@ -117,7 +148,7 @@ const hasContent = Boolean(article.rawContent().replace(/<!--[\s\S]*?-->/g, '').
       width: calc(100% - 2rem);
     }
 
-    .article-body :global(.story-photo > figcaption) {
+    .article-body :global(:is(.story-photo, .story-video) > figcaption) {
       grid-template-columns: minmax(0, 1fr);
     }
   }

@@ -34,4 +34,6 @@ Put story photos in `src/assets/` and add each image in the Markdown file wherev
 ![Describe what the photo shows](../assets/mmss-classroom.jpg)
 ```
 
-Edit the opening and closing pull quotes in the matching `*StudentCard.astro` and `*FacultyCard.astro` files under `src/components/`. Pass portraits and media as props to the shared cards. For card assets in `public/`, prefix URLs with `import.meta.env.BASE_URL`. For images imported from `src/assets/`, pass the imported image's `.src`.
+Edit student pull quotes in the matching `*StudentCard.astro` files under `src/components/`. Pass portraits and media as props to the shared student card. For card assets in `public/`, prefix URLs with `import.meta.env.BASE_URL`. For images imported from `src/assets/`, pass the imported image's `.src`.
+
+Add faculty video captions, credits, and transcripts using the `videoCaption`, `videoCredit`, and `videoTranscript` props on `StoryContent` in each program's `*Story.astro` file.

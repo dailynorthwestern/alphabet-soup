@@ -7,13 +7,10 @@ import '../styles/scrollytelling.css';
 import Footer from '../components/Footer.astro';
 import MMSSStudentCard from '../components/mmss/MMSSStudentCard.astro';
 import MMSSStory from '../components/mmss/MMSSStory.astro';
-import MMSSFacultyCard from '../components/mmss/MMSSFacultyCard.astro';
 import ISPStudentCard from '../components/isp/ISPStudentCard.astro';
 import ISPStory from '../components/isp/ISPStory.astro';
-import ISPFacultyCard from '../components/isp/ISPFacultyCard.astro';
 import LOCStudentCard from '../components/loc/LOCStudentCard.astro';
 import LOCStory from '../components/loc/LOCStory.astro';
-import LOCFacultyCard from '../components/loc/LOCFacultyCard.astro';
 ---
 
 <Layout>
@@ -22,20 +19,17 @@ import LOCFacultyCard from '../components/loc/LOCFacultyCard.astro';
     <div class="slide slide--hero" data-slide>
       <Hero />
     </div>
-    <Story id="mmss" title="MMSS" holdFaculty>
+    <Story id="mmss" title="MMSS">
       <MMSSStudentCard slot="student" />
       <MMSSStory slot="article" />
-      <MMSSFacultyCard slot="faculty" />
     </Story>
-    <Story id="isp" title="ISP" holdFaculty>
+    <Story id="isp" title="ISP">
       <ISPStudentCard slot="student" />
       <ISPStory slot="article" />
-      <ISPFacultyCard slot="faculty" />
     </Story>
     <Story id="loc" title="LOC">
       <LOCStudentCard slot="student" />
       <LOCStory slot="article" />
-      <LOCFacultyCard slot="faculty" />
     </Story>
   </main>
   <Footer />
