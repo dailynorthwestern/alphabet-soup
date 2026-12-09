@@ -57,7 +57,7 @@ const hasContent = Boolean(article.rawContent().replace(/<!--[\s\S]*?-->/g, '').
           <span class="video-credit">{videoCredit}</span>
         </figcaption>
       </figure>
-      <TranscriptDropdown transcript={videoTranscript} />
+      {videoTranscript?.trim() && <TranscriptDropdown transcript={videoTranscript} />}
     </div>
   </div>
 </section>
