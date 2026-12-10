@@ -1,6 +1,6 @@
 ---
 headline: "‘A program that creates problem solvers’: MMSS program gets students thinking analytically"
-reporter: "Lauren Kim, Staff Reporter"
+reporter: "Lauren Kim, Reporter"
 reporterUrl: "https://dailynorthwestern.com/staff_name/lauren-kim/"
 ---
 
