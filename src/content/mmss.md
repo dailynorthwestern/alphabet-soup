@@ -32,7 +32,7 @@ As an adjunct major, the program requires students to meet the requirements of a
 
 <figcaption>
   <span>Weinberg junior Grant Kahler, who is studying MMSS, enjoys the small-group community of the MMSS program.</span>
-  <span class="photo-credit">Jack Greenspan/Daily Northwestern</span>
+  <span class="photo-credit">Jack Greenspan/The Daily Northwestern</span>
 </figcaption>
 </figure>
 
